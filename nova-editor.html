@@ -317,7 +317,9 @@ const SERVICES = [
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-window.addEventListener('load', () => setTimeout(() => $('#loader').classList.add('done'), 600));
+const hideLoader = () => $('#loader').classList.add('done');
+document.addEventListener('DOMContentLoaded', () => setTimeout(hideLoader, 600), { once: true });
+setTimeout(hideLoader, 4000);
 $('#yr').textContent = new Date().getFullYear();
 
 // Mobile menu
